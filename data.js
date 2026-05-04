@@ -1,0 +1,42 @@
+window.STARTER_TOOLS = [
+  {
+    "part": 16,
+    "name": "Life OS Starter",
+    "type": "Core System",
+    "category": "Life OS",
+    "persona": "Operator",
+    "useCase": "daily execution system",
+    "play": "Demo + ask for intro",
+    "priority": "1",
+    "signal": "3",
+    "status": "Active",
+    "lastTouch": "",
+    "nextAction": "Follow up Andre",
+    "source": "Folder",
+    "notes": "Strong narrative tool",
+    "estValue": 15000,
+    "tier": "A",
+    "upsideLow": 30000,
+    "upsideHigh": 45000
+  },
+  {
+    "part": 14,
+    "name": "Signal Intelligence Kit",
+    "type": "Core System",
+    "category": "Trading",
+    "persona": "Trader",
+    "useCase": "signal evaluation",
+    "play": "Ask where value is",
+    "priority": "1",
+    "signal": "2",
+    "status": "Waiting",
+    "lastTouch": "",
+    "nextAction": "Follow up Ken",
+    "source": "Folder",
+    "notes": "High potential",
+    "estValue": 12000,
+    "tier": "A",
+    "upsideLow": 24000,
+    "upsideHigh": 36000
+  }
+];

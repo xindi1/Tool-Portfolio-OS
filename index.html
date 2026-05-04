@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Portfolio OS">
+  <title>Tool Portfolio OS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Tool Portfolio OS</p>
+        <h1 id="viewTitle">Dashboard</h1>
+      </div>
+      <button id="themeBtn" class="iconBtn" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <main>
+      <section id="dashboardView" class="view active">
+        <div class="hero">
+          <p class="heroLabel">Portfolio value</p>
+          <h2 id="totalCurrent">$0</h2>
+          <p id="totalUpside">Upside: $0–$0</p>
+        </div>
+        <div class="statGrid">
+          <div class="stat"><span id="toolCount">0</span><label>Total tools</label></div>
+          <div class="stat"><span id="tierACount">0</span><label>Tier A</label></div>
+          <div class="stat"><span id="priorityOneCount">0</span><label>Priority 1</label></div>
+          <div class="stat"><span id="needsActionCount">0</span><label>Needs action</label></div>
+        </div>
+
+        <div class="panel">
+          <div class="sectionHead">
+            <h3>What should I push next?</h3>
+            <button class="miniBtn" data-nav="push">Open</button>
+          </div>
+          <div id="pushPreview" class="cardList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="sectionHead">
+            <h3>Top value assets</h3>
+            <button class="miniBtn" data-nav="catalog">Catalog</button>
+          </div>
+          <div id="topAssets" class="cardList"></div>
+        </div>
+      </section>
+
+      <section id="catalogView" class="view">
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Search tools, category, persona...">
+          <div class="filterRow">
+            <select id="priorityFilter"><option value="">Priority</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            <select id="tierFilter"><option value="">Tier</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            <select id="statusFilter"><option value="">Status</option><option>Active</option><option>Waiting</option><option>Follow-up</option><option>Dormant</option><option>Archive</option><option>Closed</option></select>
+          </div>
+        </div>
+        <div id="catalogList" class="cardList"></div>
+      </section>
+
+      <section id="pushView" class="view">
+        <div class="panel actionPanel">
+          <h3>Push logic</h3>
+          <p>Priority 1–2, Tier A–B, and active/waiting tools with a next action rise to the top.</p>
+        </div>
+        <div id="pushList" class="cardList"></div>
+      </section>
+
+      <section id="addView" class="view">
+        <form id="toolForm" class="form">
+          <input type="hidden" id="editIndex">
+          <label>Part #<input id="part" type="number" placeholder="auto"></label>
+          <label>Tool Name<input id="name" required placeholder="Tool name"></label>
+          <label>Tool Type
+            <select id="type"><option>Core System</option><option>Module</option><option>Demo Asset</option><option>Utility</option><option>Archive</option></select>
+          </label>
+          <label>Category<input id="category" placeholder="Life OS, Trading, Field Ops..."></label>
+          <label>Primary Persona<input id="persona" placeholder="Operator, Trader, Contractor..."></label>
+          <label>Core Use Case<input id="useCase" placeholder="3–6 words"></label>
+          <label>Play / Next Move<textarea id="play" rows="2" placeholder="Demo + ask for intro"></textarea></label>
+          <div class="two">
+            <label>Priority
+              <select id="priority"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </label>
+            <label>Signal
+              <select id="signal"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </label>
+          </div>
+          <label>Status
+            <select id="status"><option>Not Started</option><option>Active</option><option>Waiting</option><option>Follow-up</option><option>Dormant</option><option>Archive</option><option>Closed</option></select>
+          </label>
+          <div class="two">
+            <label>Est. Value ($)<input id="estValue" type="number" min="0" step="100"></label>
+            <label>Tier
+              <select id="tier"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </label>
+          </div>
+          <div class="two">
+            <label>Upside Low ($)<input id="upsideLow" type="number" min="0" step="100"></label>
+            <label>Upside High ($)<input id="upsideHigh" type="number" min="0" step="100"></label>
+          </div>
+          <label>Last Touch<input id="lastTouch" type="text" placeholder="MM/DD or note"></label>
+          <label>Next Action<input id="nextAction" placeholder="Follow up, send demo, ask intro..."></label>
+          <label>Source<input id="source" placeholder="Folder / HTML / Built"></label>
+          <label>Notes<textarea id="notes" rows="3"></textarea></label>
+          <div class="formActions">
+            <button type="submit" class="primaryBtn">Save Tool</button>
+            <button type="button" id="resetFormBtn" class="secondaryBtn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="dataView" class="view">
+        <div class="panel">
+          <h3>Import / Export</h3>
+          <p>Use JSON as the safest mobile backup. CSV export opens cleanly in Sheets.</p>
+          <div class="buttonStack">
+            <button id="exportJson" class="primaryBtn">Export JSON</button>
+            <button id="exportCsv" class="secondaryBtn">Export CSV</button>
+            <button id="importBtn" class="secondaryBtn">Import JSON</button>
+            <input id="importFile" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div class="panel danger">
+          <h3>Reset</h3>
+          <p>Restore starter data from the bundled catalog.</p>
+          <button id="resetData" class="dangerBtn">Reset starter data</button>
+        </div>
+      </section>
+    </main>
+
+    <button id="fab" class="fab" aria-label="Add tool">＋</button>
+
+    <nav class="bottomNav">
+      <button class="navBtn active" data-nav="dashboard">⌂<span>Home</span></button>
+      <button class="navBtn" data-nav="catalog">▤<span>Catalog</span></button>
+      <button class="navBtn" data-nav="push">➜<span>Push</span></button>
+      <button class="navBtn" data-nav="add">＋<span>Add</span></button>
+      <button class="navBtn" data-nav="data">⇅<span>Data</span></button>
+    </nav>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
